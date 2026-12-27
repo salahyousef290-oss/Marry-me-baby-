@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Marina 💖</title>
+<meta name="claude:search" content="A playful proposal page for Marina with yes or no questions, teasing pop-ups and a keepsake marriage certificate at the end. Burgundy and gold, romantic.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#ffd6e4;color:#6b1038;font-family:Arial,Helvetica,sans-serif;text-align:center}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.big{font-size:4.5rem}
+h1{font-size:clamp(1.8rem,7vw,3rem);max-width:16em;margin:16px 0 28px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+button{font:600 1.2rem Arial,Helvetica,sans-serif;padding:14px 36px;border-radius:99px;border:3px solid #d6196a;background:#d6196a;color:#fff;cursor:pointer}
+button.alt{background:#fff;color:#d6196a}
+button:focus-visible{outline:4px solid #6b1038;outline-offset:3px}
+#pop{position:fixed;inset:0;background:#6b103899;display:none;align-items:center;justify-content:center;padding:20px}
+#pop>div{background:#fff;border-radius:24px;padding:28px;max-width:360px}
+#pop p{font-size:1.4rem;margin:0 0 22px}
+.cert{background:#fffaf0;color:#4a2a16;border:10px double #b8892b;padding:28px 20px;max-width:560px;width:100%;box-sizing:border-box;margin-bottom:20px}
+.cert h2{font:700 clamp(1.6rem,6vw,2.2rem) Arial,Helvetica,sans-serif;margin:0}
+.name{font:700 clamp(1.4rem,6vw,2rem) Arial,Helvetica,sans-serif;color:#b0134f;margin:8px 0}
+.sign{display:flex;gap:16px;margin-top:28px}
+.sign span{border-top:1px solid #4a2a16;flex:1;padding-top:4px;font-size:.85rem}
+.seal{width:84px;height:84px;margin:20px auto 0;border-radius:50%;background:#b0134f;display:flex;align-items:center;justify-content:center;font-size:2.4rem;box-shadow:0 0 0 5px #e8b7c8}
+body{background:radial-gradient(circle at 50% 30%,#8a1538,#4a0618 75%) fixed #5c0a22;color:#fff0e6}
+main{position:relative;z-index:1}
+main::before{content:"🎀 🌹 🧸 🌹 🎀";font-size:1.5rem;margin-bottom:18px}
+h1{font:700 clamp(1.7rem,7vw,2.6rem)/1.35 Arial,Helvetica,sans-serif;color:#ffe3ea;text-shadow:0 0 18px #ff8fb1aa;border-block:2px solid #d9ae5f;padding:18px 8px}
+.big{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff0e6;border:4px solid #d9ae5f;box-shadow:0 0 0 8px #ffffff1f,0 0 40px #ff8fb188;animation:beat 1.6s ease-in-out infinite}
+button{background:linear-gradient(#fbe3a8,#d9a94f);color:#4a0618;border-color:#fff0c9;box-shadow:0 6px 18px #0006}
+button.alt{background:#fff0e6;color:#8a1538;border-color:#d9ae5f}
+button:hover{transform:scale(1.08)}
+button:focus-visible{outline-color:#fff}
+#pop{z-index:5;background:#2a010ccc}
+#pop>div{background:#fff0e6;color:#5c0a22;border:6px double #d9ae5f}
+.cert{border-radius:18px;box-shadow:0 0 0 6px #fffaf0,0 0 0 9px #d9ae5f,0 18px 50px #0008}
+.cert::before,.cert::after{content:"🌹 🎀 🌹";display:block}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg)}}
+@keyframes beat{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.big{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<div id="pop" role="dialog" aria-modal="true"><div><p id="msg"></p><div class="row" id="btns"></div></div></div>
+<script>
+const app=document.getElementById('app'),pop=document.getElementById('pop');
+function buttons(el,list){list.forEach(([label,fn,alt])=>{const b=document.createElement('button');b.textContent=label;if(alt)b.className='alt';b.onclick=()=>{pop.style.display='none';fn()};el.appendChild(b)})}
+function screen(emoji,text,list){app.innerHTML=`<div class="big">${emoji}</div><h1>${text}</h1><div class="row"></div>`;buttons(app.querySelector('.row'),list)}
+function popup(text,list){document.getElementById('msg').textContent=text;const r=document.getElementById('btns');r.innerHTML='';buttons(r,list);pop.style.display='flex';r.firstChild.focus()}
+function start(){screen('💍','Marina, will we get married?',[['Yes',babies],['No',()=>popup('You will marry me, u have no other choice 😜',[['Okay…',forced]]),true]])}
+function forced(){screen('😜','So… will we get married?',[['Yes',babies],['Yes',babies]])}
+function babies(){screen('👶','Will we have 55 babies?',[['Yes',love],['No',billion,true]])}
+function billion(){popup('Then we will have 5 billion kids 😌',[['Yes 🥹',love],['No',choose,true]])}
+function choose(){screen('🤭','Do u want 55 or 5 billion? U have to choose!',[['55 babies',love],['5 billion kids',love]])}
+function love(){screen('🥹','Good girl, daddy loves you marmorty 🥹💖💖💖💖',[['See our certificate 📜',cert]])}
+function cert(){app.innerHTML=`<div class="cert"><h2>Marriage Certificate</h2><p>This certifies that</p><div class="name">Yousef Salah</div><p>and</p><div class="name">Marina Yousef</div><p>are officially married in each other’s hearts, to love, annoy and choose each other forever.</p><div class="seal">💞</div><div class="sign"><span>Yousef Salah</span><span>Marina Yousef</span></div><p><small>A keepsake of love, not a legal document 😉</small></p></div><div class="row"></div>`;buttons(app.querySelector('.row'),[['Play again',start,true]])}
+start();
+for(let i=0;i<16;i++){const h=document.createElement('span');h.className='heart';h.setAttribute('aria-hidden','true');h.textContent=['💖','💗','🌹','✨'][i%4];h.style.cssText=`left:${i*6.3}%;font-size:${14+i%5*5}px;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.appendChild(h)}
+</script>
+</body>
+</html>
